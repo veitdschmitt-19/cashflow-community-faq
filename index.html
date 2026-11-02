@@ -241,15 +241,16 @@
   <a class="backlink" href="https://veitdschmitt-19.github.io/cashflow-community-dashboard/">← Zurück zum Dashboard</a>
   <p class="eyebrow"><span class="livedot"></span>Cashflow Community · Live-Dashboard</p>
   <h1>FAQ zum Cashflow Community Dashboard</h1>
-  <p class="sub">Antworten zu den 7 Tabs des Live-Dashboards (Prämieneinnahmen, Weekly vs. Monthly, Delta-Performance, Kreuztabelle, Kapitalallokation, Teilnehmer &amp; Basiswerte, Issues), zum Trading Journal, zu den Handelsregeln des Testmonats und zur ThinkorSwim-Bedienung · Zusammengestellt aus dem Community-Chat · FAQ-Stand 15.09.2026</p>
+  <p class="sub">Antworten zu den 5 Haupt-Tabs des Live-Dashboards (Überblick, Strategie-Analyse, Aktien &amp; Fundamentaldaten, Datenqualität, Live aus Google Sheet), zum Trading Journal, zu den Handelsregeln des Testmonats und zur ThinkorSwim-Bedienung · Zusammengestellt aus dem Community-Chat · FAQ-Stand 02.11.2026</p>
 </div>
 
 <div class="wrap">
   <nav class="navbar" id="navbar">
     <a class="navlink" href="#dashboard">Dashboard</a>
     <a class="navlink" href="#kennzahlen">Kennzahlen</a>
+    <a class="navlink" href="#fundamentaldaten">Fundamentaldaten</a>
     <a class="navlink" href="#teilnehmer">Teilnehmer</a>
-    <a class="navlink" href="#issues">Issues</a>
+    <a class="navlink" href="#issues">Datenqualität</a>
     <a class="navlink" href="#regeln">Handelsregeln</a>
     <a class="navlink" href="#tj">Trading Journal</a>
     <a class="navlink" href="#tos">ThinkorSwim</a>
@@ -264,13 +265,13 @@
       <details class="faq-item">
         <summary>Was ist das Cashflow Community Dashboard genau?</summary>
         <div class="faq-a">
-          <p>Eine Live-Auswertung mit sieben Tabs: <strong>Prämieneinnahmen</strong>, <strong>Weekly vs. Monthly</strong>, <strong>Delta-Performance</strong>, <strong>Weekly/Monthly × Delta</strong> (Kreuztabelle), <strong>Kapitalallokation</strong>, <strong>Teilnehmer &amp; Basiswerte</strong> und <strong>Issues</strong> (Datenqualität). Sie liest bei jedem Seitenaufruf direkt aus dem öffentlichen Trading-Journal-Sheet der Community.</p>
+          <p>Eine Live-Auswertung mit fünf Haupt-Tabs: <strong>Überblick</strong> (Prämieneinnahmen und Kapitalallokation), <strong>Strategie-Analyse</strong> (Weekly vs. Monthly, Delta-Performance, Weekly/Monthly × Delta und Andienungs-Analyse), <strong>Aktien &amp; Fundamentaldaten</strong>, <strong>Datenqualität</strong> und <strong>Live aus Google Sheet</strong>. Bis auf die Fundamentaldaten (dazu unten mehr) liest alles bei jedem Seitenaufruf direkt live aus dem öffentlichen Trading-Journal-Sheet der Community.</p>
         </div>
       </details>
       <details class="faq-item">
         <summary>Muss ich das Dashboard manuell aktualisieren?</summary>
         <div class="faq-a">
-          <p>Nein. Es gibt keinen fixen „Stand" und keinen Aktualisieren-Button – jeder Seitenaufruf lädt die Daten neu direkt aus dem Google Sheet (per Google-Visualization-API). Ein einfacher Reload reicht, um den aktuellen Stand zu sehen.</p>
+          <p>Nein. Es gibt keinen fixen „Stand" und keinen Aktualisieren-Button – jeder Seitenaufruf lädt die Daten neu direkt aus dem Google Sheet (per Google-Visualization-API). Ein einfacher Reload reicht, um den aktuellen Stand zu sehen. Ausnahme: Der Tab „Aktien &amp; Fundamentaldaten" ist manuell gepflegt und nicht live abrufbar (siehe Abschnitt „Fundamentaldaten" unten).</p>
         </div>
       </details>
       <details class="faq-item">
@@ -282,7 +283,13 @@
       <details class="faq-item">
         <summary>Werden nur die Trades der 28 festen Teilnehmer-Zuordnungen gezählt?</summary>
         <div class="faq-a">
-          <p>Nein, nicht überall: Die Auswertungen zu <strong>Prämieneinnahmen</strong>, <strong>Weekly/Monthly</strong> und <strong>Delta-Performance</strong> werten grundsätzlich alle Zeilen im TJ-Tab aus, unabhängig von einer Teilnehmerzuordnung. Nur der Tab <strong>Teilnehmer &amp; Basiswerte</strong> arbeitet mit der festen 28er-Liste – und im <strong>Issues</strong>-Tab prüft genau deshalb ein eigener Check, ob es Ticker ohne Teilnehmer-Zuordnung gibt.</p>
+          <p>Nein, nicht überall: Die Auswertungen im Tab <strong>Überblick</strong> und in der <strong>Strategie-Analyse</strong> werten grundsätzlich alle Zeilen im TJ-Tab aus, unabhängig von einer Teilnehmerzuordnung. Nur der Tab <strong>Teilnehmer &amp; Basiswerte</strong> arbeitet mit der festen 28er-Liste – und im Tab <strong>Datenqualität</strong> prüft genau deshalb ein eigener Check, ob es Ticker ohne Teilnehmer-Zuordnung gibt.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Was zeigt der Tab „Live aus Google Sheet"?</summary>
+        <div class="faq-a">
+          <p>Er macht transparent, worauf alle anderen (live berechneten) Tabs aufbauen: die Rohdaten direkt aus dem öffentlichen Trading-Journal-Sheet, so wie sie bei diesem Seitenaufruf gerade gelesen wurden – im Gegensatz zur manuell gepflegten Fundamentaldaten-Watchlist.</p>
         </div>
       </details>
       <details class="faq-item">
@@ -296,12 +303,12 @@
 
   <!-- ============ KENNZAHLEN ============ -->
   <section id="kennzahlen">
-    <h2>Kennzahlen erklärt <span class="tag">wie rechnen die 5 Auswertungs-Tabs?</span></h2>
+    <h2>Kennzahlen erklärt <span class="tag">wie rechnen Überblick &amp; Strategie-Analyse?</span></h2>
     <p class="hint">Die wichtigsten Formeln auf einen Blick, danach Detailfragen je Tab.</p>
     <div class="cards">
       <div class="card">
         <div class="label">Startkapital je Ticker (Kapitalallokation)</div>
-        <div class="value">Pro Ticker + Weekly/Monthly + Delta <span class="op">(nur Puts):</span> frühestes Date&nbsp;In <span class="op">→</span> alle Zeilen mit diesem Datum summiert</div>
+        <div class="value">Pauschal <span class="op">800.000$ je Aktie/ETF mit ≥1 Put-Trade,</span> summiert über alle distinkten Ticker</div>
       </div>
       <div class="card">
         <div class="label">Offene CSP-Rücklage</div>
@@ -317,7 +324,7 @@
       </div>
     </div>
 
-    <h3 class="sub-h">Tab · Prämieneinnahmen</h3>
+    <h3 class="sub-h">Tab · Überblick → Prämieneinnahmen</h3>
     <div class="faq-list">
       <details class="faq-item">
         <summary>Was zeigen die Karten „Gesamteinnahmen", „davon Optionsprämien" usw.?</summary>
@@ -333,7 +340,7 @@
       </details>
     </div>
 
-    <h3 class="sub-h">Tab · Weekly vs. Monthly</h3>
+    <h3 class="sub-h">Tab · Strategie-Analyse → Weekly vs. Monthly</h3>
     <div class="faq-list">
       <details class="faq-item">
         <summary>Wie unterscheidet das Dashboard Weekly von Monthly?</summary>
@@ -361,7 +368,7 @@
       </details>
     </div>
 
-    <h3 class="sub-h">Tab · Delta-Performance &amp; Kreuztabelle</h3>
+    <h3 class="sub-h">Tab · Strategie-Analyse → Delta-Performance &amp; Kreuztabelle</h3>
     <div class="faq-list">
       <details class="faq-item">
         <summary>Warum werden Puts und Call-Prämien in der Delta-Auswertung getrennt ausgewiesen?</summary>
@@ -377,7 +384,18 @@
       </details>
     </div>
 
-    <h3 class="sub-h">Tab · Kapitalallokation</h3>
+    <h3 class="sub-h">Tab · Strategie-Analyse → Andienungs-Analyse</h3>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Was zeigt die Andienungs-Analyse?</summary>
+        <div class="faq-a">
+          <p>Pro Ticker werden Andienungen (Put eingebucht) und spätere Call-Exits (Call abgenommen) chronologisch gepaart – die Tage dazwischen ergeben die „Haltedauer" bis zum Verkauf. Status „Aktuell noch offen" markiert Andienungen, denen bislang noch kein Call-Exit zugeordnet werden konnte.</p>
+          <p>Die Zuordnung ist eine chronologische Näherung je Ticker, da das Sheet keinen exakten 1:1-Bezug zwischen einer bestimmten Andienung und einem bestimmten Call-Exit speichert.</p>
+        </div>
+      </details>
+    </div>
+
+    <h3 class="sub-h">Tab · Überblick → Kapitalallokation</h3>
     <div class="faq-list">
       <details class="faq-item">
         <summary>Was zeigen die Karten oben in der Kapitalallokation?</summary>
@@ -386,21 +404,47 @@
         </div>
       </details>
       <details class="faq-item">
-        <summary>Warum wird „Startkapital" bottom-up ermittelt statt einfach summiert?</summary>
+        <summary>Wie wird „Startkapital" jetzt berechnet?</summary>
         <div class="faq-a">
-          <p>Für jede Kombination aus Ticker, Weekly/Monthly und Delta (nur Put-Trades) wird das früheste Date-In ermittelt; alle Zeilen dieser Kombination mit genau diesem Datum werden addiert. Das verhindert, dass gerollte oder mehrfach nachgetragene Positionen das Startkapital künstlich aufblähen – gleichzeitig werden mehrere am selben Tag eröffnete Kontrakte korrekt mitgezählt.</p>
+          <p>Pauschal: <strong>800.000 $ je Aktie/ETF</strong>, für die im Tab „📅Monthly &amp; Weekly" mindestens ein Put-Trade erfasst ist – summiert über alle distinkten Ticker. Das entspricht genau dem Budgetrahmen aus der Handelsregel „800.000 € pro gehandelter Aktie" (siehe Abschnitt „Handelsregeln" unten). Die frühere, kompliziertere Bottom-up-Logik über Ticker+Weekly/Monthly+Delta-Kombinationen wurde dadurch abgelöst.</p>
         </div>
       </details>
       <details class="faq-item">
         <summary>Was bedeutet die Karte „TJ-Issues" in der Kapitalallokation?</summary>
         <div class="faq-a">
-          <p>Sie zeigt die aktuelle Anzahl offener Datenqualitätsprobleme aus dem Issues-Tab (siehe unten) – ein schneller Hinweis darauf, dass die Kapitalzahlen durch lückenhafte TJ-Einträge verzerrt sein könnten, solange dort etwas offen steht.</p>
+          <p>Sie zeigt die aktuelle Anzahl offener Datenqualitätsprobleme aus dem Tab „Datenqualität" (siehe unten) – ein schneller Hinweis darauf, dass die Kapitalzahlen durch lückenhafte TJ-Einträge verzerrt sein könnten, solange dort etwas offen steht.</p>
         </div>
       </details>
       <details class="faq-item">
         <summary>Wie werden „Offene CSP-Rücklage" und „Gehaltene Aktien" berechnet?</summary>
         <div class="faq-a">
-          <p>CSP-Rücklage = Strike × 100 × Anzahl Kontrakte, für alle PUT-Positionen mit Auslaufdatum nach heute. Gehaltene Aktien stammen aus dem Tab „🔄 Aktien im Cashflowcycle" (Anzahl × Ø-Einstiegspreis). Beides wird über alle 24 Teilnehmer-Zuordnungen hinweg aggregiert.</p>
+          <p>CSP-Rücklage = Strike × 100 × Anzahl Kontrakte, für alle PUT-Positionen mit Auslaufdatum nach heute. Gehaltene Aktien stammen aus dem Tab „🔄 Aktien im Cashflowcycle" (Anzahl × Ø-Einstiegspreis). Beides wird über alle 28 Teilnehmer-Zuordnungen hinweg aggregiert.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ FUNDAMENTALDATEN ============ -->
+  <section id="fundamentaldaten">
+    <h2>Aktien &amp; Fundamentaldaten <span class="tag">neuer Tab · nicht live</span></h2>
+    <p class="hint">Eine Fundamentaldaten-Watchlist für die von der Community gehandelten Ticker: Ticker, Name, Sektor, Preis-Update, akt. Preis, Market Cap, Volume, EPS Growth, Net Profit Margin, Forward P/E und Status.</p>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Sind die Fundamentaldaten auch live wie der Rest des Dashboards?</summary>
+        <div class="faq-a">
+          <p>Nein – als einziger Tab <strong>nicht</strong>. Die Watchlist wird manuell von der Community gepflegt; der zugrunde liegende Sheet-Tab „Fundamental-Analyse" ist nicht live abrufbar. Die Seite weist deshalb explizit einen eigenen Stand aus (zuletzt 16.10.2026).</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Was bedeuten die Schwellenwerte je Kennzahl?</summary>
+        <div class="faq-a">
+          <p>Market Cap: optimal ab 300 Mio. $. Volume: optimal ab 1 Mio. EPS Growth: optimal ab 5 %, tolerierbar ab 3 %. Net Profit Margin: optimal ab 5 %, tolerierbar ab 0 %. Forward P/E: optimal bis 30, tolerierbar bis 40. Werte außerhalb des tolerierbaren Bereichs sind im Quell-Sheet rot markiert.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Was bedeuten die Sternchen hinter einem Ticker?</summary>
+        <div class="faq-a">
+          <p>Ein Stern (*) markiert einen Ticker, der laut Fundamentalanalyse als „kritisch" gilt, weil mindestens eine Kennzahl außerhalb des tolerierbaren Bereichs liegt. Zwei Sterne (**) markieren einen von der Community gehandelten Ticker, der gar nicht in der Fundamentaldaten-Watchlist auftaucht und deshalb wie ein ETF behandelt wird – ETFs bekommen keine Fundamentalanalyse, da ihnen klassische Unternehmenskennzahlen wie Gewinn oder KGV fehlen.</p>
         </div>
       </details>
     </div>
@@ -409,7 +453,7 @@
   <!-- ============ TEILNEHMER & BASISWERTE ============ -->
   <section id="teilnehmer">
     <h2>Teilnehmer &amp; Basiswerte <span class="tag">wer handelt welchen Ticker?</span></h2>
-    <p class="hint">Feste Zuordnung der Community-Teilnehmer zu ihrem Basiswert – manuell im Dashboard gepflegt, nicht live an das Sheet gekoppelt. Wer einen Ticker abgibt oder übernimmt, sollte das dem Dashboard-Pfleger melden, damit diese Liste stimmt. Kurs und Anzahl Optionen entsprechen dem Budgetrahmen bei Zuteilung des Basiswerts.</p>
+    <p class="hint">Feste Zuordnung der Community-Teilnehmer zu ihrem Basiswert – manuell im Dashboard gepflegt, nicht live an das Sheet gekoppelt. Wer einen Ticker abgibt oder übernimmt, sollte das dem Dashboard-Pfleger melden, damit diese Liste stimmt. Kurs und Anzahl Optionen entsprechen dem Budgetrahmen bei Zuteilung des Basiswerts. Im Live-Dashboard selbst steht zusätzlich eine Spalte „Trades im Sheet" dabei, die live mitzählt, wie viele Zeilen zu diesem Ticker aktuell im TJ stehen – diese Zahl ändert sich laufend und ist hier deshalb nicht statisch abgebildet.</p>
     <div class="datatable-wrap">
       <table>
         <thead><tr><th>Teilnehmer</th><th>Ticker</th><th class="num">Kurs</th><th class="num">Anzahl Optionen</th></tr></thead>
@@ -449,28 +493,28 @@
       <details class="faq-item">
         <summary>Ich handle jetzt einen anderen/zusätzlichen Ticker – wird das automatisch übernommen?</summary>
         <div class="faq-a">
-          <p>Nein. Diese Zuordnung ist fest im Dashboard-Code hinterlegt und wird manuell gepflegt, nicht automatisch aus dem Sheet abgeleitet. Änderungen bitte an den Dashboard-Pfleger melden, damit der Tab „Teilnehmer &amp; Basiswerte" und der Issues-Check „Ticker ohne Teilnehmer-Zuordnung" wieder stimmen.</p>
+          <p>Nein. Diese Zuordnung ist fest im Dashboard-Code hinterlegt und wird manuell gepflegt, nicht automatisch aus dem Sheet abgeleitet. Änderungen bitte an den Dashboard-Pfleger melden, damit der Tab „Teilnehmer &amp; Basiswerte" und der Datenqualitäts-Check „Ticker ohne Teilnehmer-Zuordnung" wieder stimmen.</p>
         </div>
       </details>
     </div>
   </section>
 
-  <!-- ============ ISSUES ============ -->
+  <!-- ============ DATENQUALITÄT ============ -->
   <section id="issues">
-    <h2>Issues <span class="tag">automatische Datenqualitäts-Checks</span></h2>
-    <p class="hint">Acht Prüfungen laufen client-seitig gegen die live geladenen Daten aus dem TJ-Tab „📅Monthly &amp; Weekly" – es wird nichts ins Sheet zurückgeschrieben. Ziel: Lücken finden, bevor sie die Auswertungen verfälschen.</p>
+    <h2>Datenqualität <span class="tag">automatische Checks · früher „Issues"</span></h2>
+    <p class="hint">Sieben Prüfungen laufen client-seitig gegen die live geladenen Daten aus dem TJ-Tab „📅Monthly &amp; Weekly" – es wird nichts ins Sheet zurückgeschrieben. Ziel: Lücken finden, bevor sie die Auswertungen verfälschen.</p>
     <div class="issue-list">
       <div class="issue">
         <div class="name"><span class="num">01</span>Fehlender Eingebucht/Abgenommen-Status</div>
         <div class="desc">Die Option ist laut Auslaufdatum bereits abgelaufen, aber es wurde noch nicht eingetragen, ob sie eingebucht (Put) bzw. abgenommen (Call) wurde oder wertlos verfallen ist.</div>
       </div>
       <div class="issue">
-        <div class="name"><span class="num">02</span>Unzureichende Call-Abdeckung für Put-Bestand</div>
-        <div class="desc">Pro Ticker: Anzahl der aus eingebuchten Puts gehaltenen Aktien (in Kontrakten, abzüglich bereits per Call abgenommener Kontrakte) verglichen mit der Summe aller laufenden bzw. künftigen Calls.</div>
+        <div class="name"><span class="num">02</span>Positionen ohne Call-Abdeckung</div>
+        <div class="desc">Pro Ticker: Aktienbestand aus eingebuchten Puts verglichen mit der Summe aller laufenden bzw. künftigen Calls – abzüglich der Positionen, die bewusst „unvermietet" bleiben (also ohne Absicht, dafür einen Covered Call zu schreiben).</div>
       </div>
       <div class="issue">
         <div class="name"><span class="num">03</span>Ungültiger oder fehlender Delta-Wert</div>
-        <div class="desc">Der Trade ist ansonsten vollständig ausgefüllt (Ticker, Typ, Datum, Strike, Anzahl, Prämie), aber die Delta-Spalte ist leer oder enthält einen Wert außerhalb der erlaubten Dropdown-Werte.</div>
+        <div class="desc">Der Trade ist ansonsten vollständig ausgefüllt (Ticker, Typ, Datum, Strike, Anzahl, Prämie), aber die Delta-Spalte ist leer oder enthält einen Wert außerhalb der erlaubten Dropdown-Werte (10/20/30/40, bzw. 99 bei Calls).</div>
       </div>
       <div class="issue">
         <div class="name"><span class="num">04</span>Date Out vor Date In</div>
@@ -485,17 +529,19 @@
         <div class="desc">Es wurden Trades zu einem Ticker erfasst, der keiner der 28 festen Teilnehmer-Zuordnungen entspricht (siehe Tab „Teilnehmer &amp; Basiswerte").</div>
       </div>
       <div class="issue">
-        <div class="name"><span class="num">07</span>Mögliche Duplikate</div>
-        <div class="desc">Zwei oder mehr Zeilen mit exakt denselben Eckdaten – möglicherweise eine versehentliche Doppelerfassung desselben Trades.</div>
-      </div>
-      <div class="issue">
-        <div class="name"><span class="num">08</span>Fehlender Call/Put-Typ</div>
+        <div class="name"><span class="num">07</span>Fehlender Call/Put-Typ</div>
         <div class="desc">Die Zeile enthält einen Ticker (also grundsätzlich einen erfassten Trade), aber die Spalte Call/Put wurde nicht befüllt.</div>
       </div>
     </div>
     <div class="faq-list" style="margin-top:12px;">
       <details class="faq-item">
-        <summary>Ich habe einen Issue-Eintrag zu meinem Ticker – was mache ich damit?</summary>
+        <summary>Der Check „Mögliche Duplikate" von früher fehlt jetzt – warum?</summary>
+        <div class="faq-a">
+          <p>Dieser Check wurde im Zuge der Umstellung von „Issues" auf „Datenqualität" entfernt – aktuell sind nur noch die sieben oben gelisteten Prüfungen aktiv.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Ich habe einen Eintrag zu meinem Ticker – was mache ich damit?</summary>
         <div class="faq-a">
           <p>Direkt im Trading Journal nachtragen bzw. korrigieren (Status, Delta, Datum, Aktienkaufpreis, Call/Put-Typ – je nach Meldung). Das Dashboard selbst schreibt nichts ins Sheet zurück, es zeigt nur, wo etwas fehlt.</p>
         </div>
@@ -577,7 +623,7 @@
   <!-- ============ TRADING JOURNAL ============ -->
   <section id="tj">
     <h2>Trading Journal (TJ) <span class="tag">Datenquelle des Dashboards</span></h2>
-    <p class="hint">Nur was sauber im TJ steht, taucht später korrekt im Dashboard auf – und löst keinen Issues-Alarm aus.</p>
+    <p class="hint">Nur was sauber im TJ steht, taucht später korrekt im Dashboard auf – und löst keinen Alarm im Datenqualitäts-Tab aus.</p>
     <div class="faq-list">
       <details class="faq-item">
         <summary>Wo finde ich das Trading Journal?</summary>
@@ -607,7 +653,7 @@
       <details class="faq-item">
         <summary>Warum ist saubere Pflege des TJ so wichtig?</summary>
         <div class="faq-a">
-          <p>Das Dashboard rechnet live direkt aus den TJ-Tabs. Fehlende Status, Deltas oder Kaufpreise werden zwar im Issues-Tab sichtbar gemacht, verfälschen aber bis zur Korrektur die Prämien-, Allokations- und Performance-Zahlen für die ganze Community.</p>
+          <p>Das Dashboard rechnet live direkt aus den TJ-Tabs. Fehlende Status, Deltas oder Kaufpreise werden zwar im Tab „Datenqualität" sichtbar gemacht, verfälschen aber bis zur Korrektur die Prämien-, Allokations- und Performance-Zahlen für die ganze Community.</p>
         </div>
       </details>
     </div>
@@ -650,15 +696,15 @@
         </div>
       </details>
       <details class="faq-item">
-        <summary>Wann war der gemeinsame Live-Call zum Thema Weekly/Monthly?</summary>
+        <summary>Welche Live-Calls hat es bisher gegeben?</summary>
         <div class="faq-a">
-          <p>Montag, 7. September 2026, im Anschluss an den Stammtisch. Dort wurden u. a. die Regeln zu Marktpreis-Handel und zum Umgang mit Earnings in der Optionslaufzeit final festgelegt (siehe Abschnitt „Handelsregeln des Testmonats" oben).</p>
+          <p>Bisher zwei: am <strong>7. September 2026</strong> (im Anschluss an den Stammtisch) wurden die Regeln zu Marktpreis-Handel und zum Umgang mit Earnings in der Optionslaufzeit final festgelegt (siehe Abschnitt „Handelsregeln des Testmonats" oben). Am <strong>28. September 2026</strong> (im Anschluss an den Nachhilfe-Call) gab es einen weiteren gemeinsamen Austausch der Community.</p>
         </div>
       </details>
       <details class="faq-item">
         <summary>Wann ist der nächste Live-Call?</summary>
         <div class="faq-a">
-          <p>Montag, 28. September 2026, im Anschluss an den Nachhilfe-Call. Zoom-Link: <a href="https://us06web.zoom.us/j/87090471701?pwd=aBXK6bdVhWwDopqBanbBKG8NA8qWpj.1" target="_blank" rel="noopener">us06web.zoom.us/j/87090471701</a>.</p>
+          <p>Dienstag, 3. November 2026, 18:00–19:00 Uhr. Zoom-Link: <a href="https://us06web.zoom.us/j/86210868280?pwd=UO7n2jj5a63viTbmQm2ZjKLaxvGIpj.1" target="_blank" rel="noopener">us06web.zoom.us/j/86210868280</a>.</p>
         </div>
       </details>
       <details class="faq-item">
@@ -671,7 +717,7 @@
   </section>
 
   <div class="disclaimer">
-    Hinweis: Diese FAQ wurde aus dem Community-Chat des Cashflow-Experiments 2026 sowie aus Struktur und Berechnungslogik des <strong>Cashflow Community Dashboards</strong> (github.com/veitdschmitt-19/cashflow-community-dashboard) zusammengestellt – FAQ-Stand 15.09.2026. Das Dashboard selbst ist live und hat keinen festen Stichtag; Regeln können sich nach dem gemeinsamen Live-Call noch ändern – im Zweifel gilt die aktuelle Absprache in der Community. Keine Anlageberatung – reine Dokumentation des eigenen Paper-Trading-Experiments.
+    Hinweis: Diese FAQ wurde aus dem Community-Chat des Cashflow-Experiments 2026 sowie aus Struktur und Berechnungslogik des <strong>Cashflow Community Dashboards</strong> (github.com/veitdschmitt-19/cashflow-community-dashboard) zusammengestellt – FAQ-Stand 02.11.2026. Das Dashboard selbst ist live (mit Ausnahme der Fundamentaldaten-Watchlist) und hat keinen festen Stichtag; Regeln können sich nach einem Live-Call noch ändern – im Zweifel gilt die aktuelle Absprache in der Community. Keine Anlageberatung – reine Dokumentation des eigenen Paper-Trading-Experiments.
   </div>
 </div>
 
